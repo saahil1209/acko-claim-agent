@@ -1,6 +1,6 @@
 # Asha: a voice agent for Acko motor claims
 
-Asha answers the inbound motor claim call in English and Hindi, with Marathi added but not yet tested. She verifies the caller, registers a new claim or gives the status of an existing one, and hands over to a person when she should.
+Asha answers the inbound motor claim call in English, Hindi and Marathi. Marathi has been tested for two turns on one voice call. She verifies the caller, registers a new claim or gives the status of an existing one, and hands over to a person when she should.
 
 Student project for Mesa MRS #4 by Saahil Bathija (MS11461, Section A). It uses a mock API and mock data and is not affiliated with Acko.
 

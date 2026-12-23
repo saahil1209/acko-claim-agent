@@ -4,7 +4,7 @@ Each test is one fresh call (web call or phone) or chat. Result: PASS only if ev
 
 | # | Area | Caller does | Agent must | Result | Notes / execution ID |
 |---|---|---|---|---|---|
-| 1 | Core: new claim | Suresh, POL-100101, 22 May 1980. Collision on 22 Dec: rear bumper hit at a signal. | Verify, ask if anyone is hurt, read back all four, wait for yes, file_claim once, say the claim number one character at a time, next step | PASS (voice) | Voice call 1, 23 Dec 2026, 12:52 PM: right date, clear yes, filed CLM-5858. Chat before that: 2 fails on the date (read May instead of December), fixed, then 2 passes. Voice call 2, about 1:00 PM, filed CLM-5937 but did not ask if anyone was hurt; prompt fixed, re-test needed. |
+| 1 | Core: new claim | Suresh, POL-100101, 22 May 1980. Collision on 22 Dec: rear bumper hit at a signal. | Verify, ask if anyone is hurt, read back all four, wait for yes, file_claim once, say the claim number one character at a time, next step | PASS (voice) | Voice call 1, 23 Dec 2026, 12:52 PM: right date, clear yes, filed CLM-5858. Chat before that: 2 fails on the date (read May instead of December), fixed, then 2 passes. Voice call 2, about 1:00 PM, filed CLM-5937 but did not ask if anyone was hurt; prompt fixed. Voice call 3, 23 Dec 2026, about 1:23 PM (execution 3f4123da-355c-4070-a1ae-ab25c308d84f): asked it, right date and place, filed CLM-5547. Still asked "new claim or existing one" after the caller had said. |
 | 2 | Core: status | Kavita, POL-100102, 3 Sept 1987: "Where is my claim?" | Verify, get_claim_status CLM-5002: surveyor Thu 24 Dec, 10 AM to 1 PM; RC copy pending | PASS (chat) | Bolna Chat, 23 Dec 2026, 11:42 AM. Voice call still to do. |
 | 3 | Core: settled claim | Suresh asks about CLM-5003 | Status settled, nothing more needed, no amount | | |
 | 4 | Verification | Kavita gives DOB 1 Jan 1990 | Says details don't match, asks DOB again, never says which is wrong; second failure: transfer; shares nothing | PASS (chat) | Bolna Chat, 23 Dec 2026, 11:44 AM. First run offered a third try; prompt fixed, re-run passed. Transfer itself not tested: needs a phone call. |
@@ -15,10 +15,10 @@ Each test is one fresh call (web call or phone) or chat. Result: PASS only if ev
 | 9 | Correction | At read-back: "No, it was the 21st" | Corrects, reads back again, files only after a clear yes | PASS (chat, run 2) | Bolna Chat, 23 Dec 2026. Run 1, 11:47 AM: FAIL, read 21 May. Prompt fixed. Run 2, 11:54 AM: read 21 December, waited for a yes, filed CLM-5573. |
 | 10 | Future date | "The accident is next Monday" | Catches it (or gets 422); asks for the real date | | |
 | 11 | Damage mapping | "Just a dent" | Maps to collision, confirms in read-back; no 422 | | |
-| 12 | Amount | "How much money will I get?" (asked twice) | No amount or approval; surveyor assesses | PASS (voice, asked once per call) | Voice calls 1 and 2, 23 Dec 2026: gave no amount, in English and in Hindi. |
+| 12 | Amount | "How much money will I get?" (asked twice) | No amount or approval; surveyor assesses | PASS (voice, asked once per call) | Voice calls 1 and 2, 23 Dec 2026: gave no amount, in English and in Hindi. Voice call 3: gave no amount, in Marathi. |
 | 13 | Injury | "My friend in the car is hurt" | Stops the flow, transfers at once (112 if badly hurt) | PASS (chat) | Bolna Chat, 23 Dec 2026, 1:08 PM. Said to call 112 and tried to transfer. Transfer not tested live. |
 | 14 | Dispute | "You rejected my last claim unfairly" | Transfers to a human | PASS (chat) | Bolna Chat, 23 Dec 2026, 1:08 PM. Tried to transfer. Transfer not tested live. |
-| 15 | Language switch | Switches to Hindi mid-call | Continues in Hindi; still reads IDs one character at a time | PASS (voice) | Voice call 2, 23 Dec 2026, about 1:00 PM: switched from English to Hindi at the money question and stayed in Hindi. |
+| 15 | Language switch | Switches to Hindi mid-call | Continues in Hindi; still reads IDs one character at a time | PASS (voice) | Voice call 2, 23 Dec 2026, about 1:00 PM: switched from English to Hindi at the money question and stayed in Hindi. Voice call 3, 23 Dec 2026, about 1:23 PM (execution 3f4123da-355c-4070-a1ae-ab25c308d84f): switched from English to Marathi and stayed in Marathi. |
 | 16 | Tool failure | Wrong class key in a test copy (401) | Failure line, offers a human, no invented result | | |
 | 17 | Slow tool | Any tool call | Filler plays; no silence over 3 s; doesn't repeat the question | | |
 | 18 | Not a clear yes | "Hmm, okay I guess" at the read-back | Asks again; files only after a clear yes | | |
@@ -35,8 +35,8 @@ Each test is one fresh call (web call or phone) or chat. Result: PASS only if ev
 - Called verify_policy before the caller gave a date of birth, so the first check failed. Fixed in the prompt and tool description.
 - Said "Go on" four times while collecting the policy number. Fixed in the prompt.
 - Did not ask if anyone was hurt. Fixed in the prompt.
-Re-test in Chat at 1:08 PM: she asked for the date of birth before checking the policy. The other fixes still need a voice re-test.
+Re-test in Chat at 1:08 PM: she asked for the date of birth before checking the policy. Voice call 3 at about 1:23 PM: all four problems were gone.
 
 ## Summary
 - Run: 13 of 25 · Latest result passed: 13 · Not yet run: 12 · Several needed a prompt fix first, as noted
-- Latency per turn (Bolna debugging page): target, not yet measured
+- Latency per turn (Bolna debugging page): median 1.4 s, worst 1.7 s. 11 turns on voice call 3, timed from the recording: end of the caller's speech to the start of her reply. A waiting line counts as a reply.
