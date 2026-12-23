@@ -11,7 +11,7 @@
       },
       "dob": {
         "type": "string",
-        "description": "Holder's date of birth in YYYY-MM-DD format, for example 1987-09-03. Convert spoken dates like 3 September 1987."
+        "description": "Holder's date of birth in YYYY-MM-DD format, for example 1975-03-14. Convert spoken dates like 14 March 1975. Send only a date the caller has said in this call. Never make one up."
       }
     },
     "required": [

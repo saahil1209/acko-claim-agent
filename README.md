@@ -1,6 +1,6 @@
 # Asha: a voice agent for Acko motor claims
 
-Asha answers the inbound motor claim call in English and Hindi. She verifies the caller, registers a new claim or gives the status of an existing one, and hands over to a person when she should.
+Asha answers the inbound motor claim call in English and Hindi, with Marathi added but not yet tested. She verifies the caller, registers a new claim or gives the status of an existing one, and hands over to a person when she should.
 
 Student project for Mesa MRS #4 by Saahil Bathija (MS11461, Section A). It uses a mock API and mock data and is not affiliated with Acko.
 
@@ -8,7 +8,7 @@ Student project for Mesa MRS #4 by Saahil Bathija (MS11461, Section A). It uses 
 
 1. Says she is an AI assistant and asks for the policy number and date of birth.
 2. Checks both with `verify_policy`. Nothing is shared until they match.
-3. New claim: asks if anyone is hurt, collects the date and what happened, reads everything back, and files only after a clear yes.
+3. New claim: asks if anyone is hurt, collects the date, place and what happened, reads everything back, and files only after a clear yes.
 4. Existing claim: checks that the claim belongs to this policy, then gives the status, next step and pending documents.
 5. Transfers to a person for an injury, a dispute, two failed checks, a tool failure, or when the caller asks.
 
@@ -19,8 +19,8 @@ She never gives an amount, an approval or an opinion on fault.
 | Path | What it is |
 |---|---|
 | `agent/prompt.md` | The system prompt in use |
-| `agent/prompt-v1.md`, `agent/prompt-v2.md` | Earlier versions |
-| `agent/welcome.md` | Welcome messages in English and Hindi |
+| `agent/prompt-v1.md` to `agent/prompt-v3.md` | Earlier versions |
+| `agent/welcome.md` | Welcome messages in English, Hindi and Marathi |
 | `agent/transfer.md` | Setup for the Transfer Call tool |
 | `agent/tools/*.json` | The three API tools, without the key |
 | `evals/eval-set.md` | 25 tests, with results and failed runs |
@@ -53,5 +53,8 @@ See `evals/eval-set.md`. Results marked "chat" were run in Bolna Chat, not on a 
 
 ## Known limits
 
+- The photo link by Telegram is not built. The class API has no endpoint for it.
+- The transfer to a person is set up but has not been tested on a live call.
+- 12 of the 25 tests have not been run yet.
 - Date of birth is a weak identity check. A real launch needs a second one, such as a code sent to the registered mobile.
 - There is no duplicate-claim check beyond the rule never to file the same incident twice.

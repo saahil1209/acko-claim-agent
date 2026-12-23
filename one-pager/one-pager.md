@@ -4,7 +4,7 @@
 
 **Problem.** People call after an accident or while waiting on a claim. Acko reported 40,444 motor own-damage claims from April to June 2025, about 13,500 a month (Acko General Insurance, Public Disclosure Q1 FY2025-26, Form NL-37).
 
-**Solution.** Asha verifies the caller, registers a claim or gives its status, in English or Hindi. She passes the call to a person for an injury, a dispute, two failed checks or a tool failure.
+**Solution.** Asha verifies the caller, registers a claim or gives its status, in English or Hindi (Marathi is added but not yet tested). She passes the call to a person for an injury, a dispute, two failed checks or a tool failure.
 
 **How it works.** Bolna runs the call. Sarvam handles speech in and out, gpt-5.4-mini decides, and three tools read and write claims through the Mesa Sandbox API. Every policy and claim fact comes from a tool.
 
@@ -15,7 +15,7 @@
 
 **What testing found.** In Chat, Asha mixed up the caller's date of birth with the accident date and filed a claim for May instead of December. The prompt now works out the date from today and reads back the day, month and year. After the fix, two runs in a row read back the right date.
 
-**Results so far.** See `test-log.md`. Reply time: target, not yet measured.
+**Results so far.** 13 of 25 tests pass, in Chat or on a voice call, some after a prompt fix. 12 are not yet run, and the transfer has not been tested live. See `test-log.md`. Reply time: target, not yet measured.
 
 **Business case (estimate).** About ₹8.9 lakh saved a month if Asha finishes half the calls. It breaks even if a human minute costs ₹11. Workings are in the deck, slide 8.
 
