@@ -1,0 +1,27 @@
+{
+  "name": "get_claim_status",
+  "description": "Use this only after verify_policy returned verified true and the caller asks about an existing claim. Use the claim ID from open_claims, or the one the caller says. Don't call it right after file_claim. When it returns, read nothing out unless its policy_number matches the verified policy.",
+  "pre_call_message": "Let me check the status of your claim.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "claim_id": {
+        "type": "string",
+        "description": "Claim ID in the format CLM-5002. If the caller says only the digits, send the digits."
+      }
+    },
+    "required": [
+      "claim_id"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {
+      "claim_id": "%(claim_id)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/insurance/claims",
+    "api_token": "Bearer ${MESA_CLASS_KEY}",
+    "headers": {}
+  }
+}
